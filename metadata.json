@@ -1,0 +1,7 @@
+{
+  "name": "DarijaGenie",
+  "description": "An AI-powered English to Moroccan Darija translator using Google Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
