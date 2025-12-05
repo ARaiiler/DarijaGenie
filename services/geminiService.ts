@@ -5,7 +5,7 @@ export const translateText = async (text: string, direction: TranslationDirectio
   if (!text.trim()) return "";
 
   // Strategy 1: Attempt to call the JAX-RS Backend
-  const BACKEND_API_URL = 'http://localhost:8089/DarijaGenuis/api/translator/translate';
+  const BACKEND_API_URL = 'http://192.168.38.212:8089/DarijaGenie/api/translator/translate';
 
   try {
     const response = await fetch(BACKEND_API_URL, {

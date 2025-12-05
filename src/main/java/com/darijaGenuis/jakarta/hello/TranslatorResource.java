@@ -16,15 +16,18 @@ import org.json.JSONArray;
 @Consumes(MediaType.APPLICATION_JSON)
 public class TranslatorResource {
     
-    private static final String API_KEY = "AIzaSyCDgIoMsSLGB8aIvw2h1ltsdB2canyd-z8";
+    private String getApiKey() {
+        String apiKey = System.getenv("GEMINI_API_KEY");
+        if (apiKey == null || apiKey.trim().isEmpty()) {
+            System.err.println("WARNING: GEMINI_API_KEY environment variable not set!");
+            return null;
+        }
+        return apiKey.trim();
+    }
     private static final String GEMINI_API_URL = 
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     
-    /**
-     * Translates English text to Moroccan Arabic Dialect (Darija)
-     * @param request JSON object containing the text to translate
-     * @return Response with translated text
-     */
+    
     @POST
     @Path("/translate")
     public Response translate(TranslationRequest request) {

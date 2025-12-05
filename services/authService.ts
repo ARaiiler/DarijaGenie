@@ -1,6 +1,6 @@
 import { User, TranslationHistoryItem } from '../types';
 
-const API_BASE = 'http://localhost:8089/DarijaGenuis/api/users';
+const API_BASE = 'http://192.168.38.212:8089/DarijaGenie/api/users';
 
 export const loginUser = async (username: string, password: string): Promise<User> => {
     const response = await fetch(`${API_BASE}/login`, {
